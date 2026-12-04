@@ -1,0 +1,61 @@
+# Cantidad de replicas
+replicaCount: 1
+
+# Imagen de la aplicacion
+image:
+  repository: ghcr.io/juanrosalescontreras/devops-platform-lab
+  tag: "sha-0ae00f1"
+  pullPolicy: IfNotPresent
+
+# Ambiente de la aplicacion
+appEnv: dev
+
+# Puerto del contenedor
+containerPort: 8000
+
+# Configuracion del Service
+service:
+  type: ClusterIP
+  port: 80
+
+# Recursos del contenedor
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+# Validacion de disponibilidad
+readinessProbe:
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 2
+  periodSeconds: 5
+
+# Validacion de salud
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 5
+  periodSeconds: 10
+
+# Seguridad del contenedor
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+
+# Distribucion de Pods entre nodos
+topologySpread:
+  enabled: false
+  maxSkew: 1
+  topologyKey: kubernetes.io/hostname
+  whenUnsatisfiable: DoNotSchedule
+  nodeTaintsPolicy: Honor

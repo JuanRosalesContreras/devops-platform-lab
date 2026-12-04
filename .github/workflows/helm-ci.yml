@@ -1,0 +1,54 @@
+name: Helm CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  helm-validation:
+    name: Helm Validation and Package
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 10
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: 'v4.3.1'
+
+      - name: Validate Bash syntax
+        run: bash -n scripts/validate-helm.sh
+
+      - name: Validate and package Helm Chart
+        shell: bash
+        run: |
+          bash scripts/validate-helm.sh \
+            "$RUNNER_TEMP/helm-artifacts"
+
+      - name: Upload Helm artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: helm-chart-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/helm-artifacts/*.tgz
+            ${{ runner.temp }}/helm-artifacts/*.sha256
+          if-no-files-found: error
+          retention-days: 30

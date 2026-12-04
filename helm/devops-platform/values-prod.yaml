@@ -1,0 +1,6 @@
+replicaCount: 2
+
+appEnv: prod
+
+topologySpread:
+  enabled: true

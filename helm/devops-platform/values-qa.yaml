@@ -1,0 +1,6 @@
+replicaCount: 1
+
+appEnv: qa
+
+topologySpread:
+  enabled: false
