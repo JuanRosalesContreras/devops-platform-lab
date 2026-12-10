@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ai-diagnostics-reader
+  namespace: helm-dev
+subjects:
+  - kind: ServiceAccount
+    name: ai-diagnostics
+    namespace: helm-dev
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: diagnostic-reader
