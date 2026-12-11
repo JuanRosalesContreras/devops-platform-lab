@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: gitops-dev
+
+resources:
+  - ../../base
+
+patches:
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: devops-platform-api
+      spec:
+        replicas: 1
+        template:
+          spec:
+            containers:
+              - name: api
+                env:
+                  - name: APP_ENV
+                    value: dev

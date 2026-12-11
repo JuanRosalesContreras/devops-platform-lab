@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: devops-platform-dev
+  namespace: argocd
+spec:
+  project: devops-platform
+
+  source:
+    repoURL: https://github.com/JuanRosalesContreras/devops-platform-lab.git
+    targetRevision: main
+    path: kubernetes/environments/gitops-dev
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitops-dev

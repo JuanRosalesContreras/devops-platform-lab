@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: devops-platform
+  namespace: argocd
+spec:
+  description: Restricted DevOps GitOps laboratory
+
+  sourceRepos:
+    - https://github.com/JuanRosalesContreras/devops-platform-lab.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: gitops-dev
+
+  clusterResourceWhitelist: []
+
+  clusterResourceBlacklist:
+    - group: '*'
+      kind: '*'
+
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: ''
+      kind: Service
+
+  orphanedResources:
+    warn: true
